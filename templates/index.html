@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>登录成功</title>
+    <style>
+        :root {
+            --mx: 50%;
+            --my: 50%;
+            --text: #eef8ff;
+            --muted: #8ea3b8;
+            --cyan: #45ffd1;
+            --blue: #58a6ff;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            min-height: 100vh;
+            display: grid;
+            place-items: center;
+            padding: 32px;
+            font-family: "Microsoft YaHei", "Segoe UI", Arial, sans-serif;
+            color: var(--text);
+            background:
+                radial-gradient(circle at var(--mx) var(--my), rgba(69, 255, 209, 0.2), transparent 22rem),
+                radial-gradient(circle at 18% 18%, rgba(163, 113, 247, 0.28), transparent 22rem),
+                radial-gradient(circle at 78% 78%, rgba(88, 166, 255, 0.22), transparent 24rem),
+                #070914;
+            overflow: hidden;
+            cursor: default;
+        }
+
+        .box {
+            width: min(100%, 520px);
+            padding: 46px;
+            background: rgba(9, 14, 23, 0.72);
+            border: 1px solid rgba(255, 255, 255, 0.13);
+            border-radius: 22px;
+            box-shadow: 0 30px 90px rgba(0, 0, 0, 0.42);
+            text-align: center;
+            backdrop-filter: blur(14px);
+        }
+
+        h1 {
+            font-size: clamp(34px, 7vw, 56px);
+            margin-bottom: 18px;
+            letter-spacing: 0;
+        }
+
+        p {
+            color: var(--muted);
+            line-height: 1.8;
+            margin-bottom: 30px;
+        }
+
+        .actions {
+            display: flex;
+            justify-content: center;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+
+        a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 136px;
+            height: 48px;
+            color: #031017;
+            background: linear-gradient(135deg, #ffffff, #8fffea 44%, #8ebcff);
+            border-radius: 12px;
+            text-decoration: none;
+            font-weight: 800;
+            cursor: pointer;
+        }
+
+        .secondary {
+            color: #d7e4f5;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.13);
+        }
+    </style>
+</head>
+<body>
+    <main class="box">
+        <h1>登录成功</h1>
+        <p>当前账号：{{ phone }}</p>
+        <div class="actions">
+            <a class="secondary" href="/logout">退出登录</a>
+        </div>
+    </main>
+
+    <script>
+        document.addEventListener("pointermove", event => {
+            const x = Math.round((event.clientX / window.innerWidth) * 100);
+            const y = Math.round((event.clientY / window.innerHeight) * 100);
+            document.documentElement.style.setProperty("--mx", `${x}%`);
+            document.documentElement.style.setProperty("--my", `${y}%`);
+        });
+    </script>
+</body>
+</html>
